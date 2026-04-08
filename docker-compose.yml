@@ -1,0 +1,39 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: silly-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: silly-app
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/silly}
+      BASE_URL: ${BASE_URL:-http://localhost:4000}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-24}
+    depends_on:
+      - mongo
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: silly-cloudflared
+    command: tunnel run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    restart: unless-stopped
+    depends_on:
+      - app
+    profiles:
+      - cloud
+
+volumes:
+  mongo-data:

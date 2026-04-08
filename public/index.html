@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Silly Wall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-grid"></div>
+
+    <main class="shell">
+        <header class="topbar">
+            <h1>Silly Wall</h1>
+            <div class="topbar-right">
+                <span id="modeBadge" class="badge">Detecting mode...</span>
+                <span id="connectionBadge" class="badge muted">Offline</span>
+            </div>
+        </header>
+
+        <section id="desktopPane" class="pane">
+            <div class="card hero">
+                <div>
+                    <h2>Desktop Wall</h2>
+                    <p>Build a room, flash a QR code, and watch people pop onto the grid in realtime.</p>
+                </div>
+                <div class="hero-actions">
+                    <button id="createSessionBtn" class="btn primary">Create Session</button>
+                    <button id="joinAsControllerBtn" class="btn">Join Existing As Controller</button>
+                </div>
+            </div>
+
+            <div class="desktop-grid">
+                <article class="card session-card">
+                    <h3>Session Access</h3>
+                    <div id="sessionMeta" class="session-meta empty">No active session yet.</div>
+                    <div class="qr-wrap">
+                        <img id="qrImage" alt="Session QR code" />
+                    </div>
+                    <div class="actions-row">
+                        <button id="copyJoinBtn" class="btn" disabled>Copy Join Link</button>
+                    </div>
+                </article>
+
+                <article class="card roster-card">
+                    <h3>Live Grid</h3>
+                    <p class="muted-line">Click a person tile to target reactions.</p>
+                    <div id="usersGrid" class="users-grid"></div>
+                </article>
+
+                <article class="card controls-card">
+                    <h3>Interaction Controls</h3>
+                    <p id="reactionTarget" class="muted-line">Select a user in the grid first.</p>
+                    <div id="reactionBar" class="reaction-bar">
+                        <button data-emoji="🔥" class="emoji-btn">🔥</button>
+                        <button data-emoji="🎉" class="emoji-btn">🎉</button>
+                        <button data-emoji="💥" class="emoji-btn">💥</button>
+                        <button data-emoji="🧠" class="emoji-btn">🧠</button>
+                        <button data-emoji="🛸" class="emoji-btn">🛸</button>
+                    </div>
+
+                    <hr />
+
+                    <h4>Quick Poll</h4>
+                    <input id="pollQuestionInput" placeholder="Question" />
+                    <input id="pollOptionsInput" placeholder="Options comma-separated" />
+                    <button id="createPollBtn" class="btn">Start Poll</button>
+                    <div id="desktopPollView" class="poll-view"></div>
+
+                    <hr />
+
+                    <h4>Mini Game</h4>
+                    <p class="muted-line">Tap race: phones mash tap for 20 seconds.</p>
+                    <button id="startGameBtn" class="btn">Start Tap Race</button>
+                    <div id="desktopGameView" class="game-view"></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="mobilePane" class="pane">
+            <article class="card join-card">
+                <h2>Join Session</h2>
+                <p>Scan the host QR or paste the room code.</p>
+                <div class="field-row">
+                    <input id="mobileSessionInput" placeholder="Session code" maxlength="6" />
+                    <button id="joinSessionBtn" class="btn primary">Join</button>
+                </div>
+                <label class="checkbox-row">
+                    <input id="mobileControllerToggle" type="checkbox" />
+                    Join as controller
+                </label>
+                <div class="actions-row">
+                    <button id="startScanBtn" class="btn">Scan QR</button>
+                    <button id="stopScanBtn" class="btn" disabled>Stop Scan</button>
+                </div>
+                <div id="scannerHost" class="scanner-host hidden"></div>
+                <p id="joinStatus" class="muted-line"></p>
+            </article>
+
+            <article class="card profile-card">
+                <h2>Your Profile Playground</h2>
+                <div class="profile-preview" id="profilePreview"></div>
+                <label>
+                    Display Name
+                    <input id="nameInput" maxlength="24" />
+                </label>
+                <label>
+                    Avatar Color
+                    <input id="colorInput" type="color" />
+                </label>
+                <label>
+                    Vibe Emoji
+                    <input id="emojiInput" maxlength="4" />
+                </label>
+                <label>
+                    Bio
+                    <textarea id="bioInput" maxlength="120"></textarea>
+                </label>
+                <label>
+                    Energy
+                    <input id="vibeInput" type="range" min="0" max="100" />
+                </label>
+                <button id="saveProfileBtn" class="btn primary">Save Profile</button>
+            </article>
+
+            <article class="card action-card">
+                <h2>Silly Actions</h2>
+                <label>
+                    Reaction Emoji
+                    <select id="mobileReactionPicker">
+                        <option value="🔥">🔥 Fire</option>
+                        <option value="🎉">🎉 Party</option>
+                        <option value="💥">💥 Boom</option>
+                        <option value="🧠">🧠 Brain</option>
+                        <option value="🛸">🛸 UFO</option>
+                        <option value="💫">💫 Sparkle</option>
+                    </select>
+                </label>
+                <div class="actions-grid">
+                    <button id="mobileRandomReactionBtn" class="btn">Random Reaction</button>
+                    <button id="mobileHypeAllBtn" class="btn">Hype Everyone</button>
+                    <button id="mobileChaosPollBtn" class="btn">Chaos Poll</button>
+                    <button id="mobileTurboTapBtn" class="btn primary">Turbo Tap x10</button>
+                </div>
+                <p id="mobileActionHint" class="muted-line">Join a session to unlock the chaos panel.</p>
+            </article>
+
+            <article class="card feed-card">
+                <h2>Live Reactions</h2>
+                <ul id="reactionsFeed" class="feed-list"></ul>
+            </article>
+
+            <article class="card poll-card">
+                <h2>Current Poll</h2>
+                <div id="mobilePollView" class="poll-view"></div>
+            </article>
+
+            <article class="card game-card">
+                <h2>Tap Race</h2>
+                <div id="mobileGameView" class="game-view"></div>
+                <button id="tapBtn" class="btn primary">TAP!</button>
+            </article>
+        </section>
+    </main>
+
+    <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/vendor/html5-qrcode.min.js"></script>
+    <script src="/app.js"></script>
+</body>
+
+</html>
